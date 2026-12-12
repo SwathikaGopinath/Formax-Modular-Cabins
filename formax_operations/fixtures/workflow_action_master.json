@@ -1,0 +1,44 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 00:20:29.939178",
+  "name": "Approve",
+  "workflow_action_name": "Approve"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 12:26:29.018449",
+  "name": "Send for Internal Review",
+  "workflow_action_name": "Send for Internal Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 12:27:19.673301",
+  "name": "Request Changes",
+  "workflow_action_name": "Request Changes"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 12:27:34.988236",
+  "name": "Resubmit",
+  "workflow_action_name": "Resubmit"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 12:27:59.929438",
+  "name": "Send to Customer",
+  "workflow_action_name": "Send to Customer"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-12 12:28:06.176007",
+  "name": "Release",
+  "workflow_action_name": "Release"
+ }
+]

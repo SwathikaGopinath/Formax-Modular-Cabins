@@ -1,0 +1,65 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:23:53.120980",
+  "name": "Draft",
+  "style": "",
+  "workflow_state_name": "Draft"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:25:09.301268",
+  "name": "Customer Approved",
+  "style": "",
+  "workflow_state_name": "Customer Approved"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:24:05.863827",
+  "name": "Pending Internal Review",
+  "style": "",
+  "workflow_state_name": "Pending Internal Review"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:24:15.329555",
+  "name": "Changes Required",
+  "style": "",
+  "workflow_state_name": "Changes Required"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:24:29.559770",
+  "name": "Approved for Customer",
+  "style": "",
+  "workflow_state_name": "Approved for Customer"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:24:42.330651",
+  "name": "Pending Customer Approval",
+  "style": "",
+  "workflow_state_name": "Pending Customer Approval"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow State",
+  "icon": null,
+  "modified": "2026-12-12 12:25:20.991429",
+  "name": "Released for Manufacturing",
+  "style": "",
+  "workflow_state_name": "Released for Manufacturing"
+ }
+]

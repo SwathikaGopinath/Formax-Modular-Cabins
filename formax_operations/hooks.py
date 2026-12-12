@@ -5,6 +5,57 @@ app_description = "Modular cabin manufacturing business"
 app_email = "swathikagopinath0609@gmail.com"
 app_license = "mit"
 
+has_permission = {
+    "Engineering Design Submission": "formax_operations.permissions.has_permission",
+}
+required_apps = ["erpnext"]
+
+fixtures = [
+    {"dt": "Role", "filters": [["name", "in", ["Engineering User", "Engineering Manager"]]]},
+    {
+        "dt": "Workflow State",
+        "filters": [["name", "in", [
+            "Draft", "Pending Internal Review", "Changes Required", "Approved for Customer",
+            "Pending Customer Approval", "Customer Changes Requested", "Customer Approved",
+            "Released for Manufacturing",
+        ]]],
+    },
+    {
+        "dt": "Workflow Action Master",
+        "filters": [["name", "in", [
+            "Approve", "Release", "Request Changes", "Resubmit",
+            "Send for Internal Review", "Send to Customer",
+        ]]],
+    },
+    {"dt": "Workflow", "filters": [["name", "=", "Engineering Design Approval"]]},
+    {
+        "dt": "Custom DocPerm",
+        "filters": [["parent", "in", [
+            "Engineering Design Submission", "Contact", "Customer", "Project", "Sales Order",
+        ]]],
+    },
+]
+
+permission_query_conditions = {
+    "Engineering Design Submission": "formax_operations.permissions.get_permission_query_conditions",
+}
+
+website_route_rules = [
+    {"from_route": "/eds/<name>", "to_route": "eds/detail"},
+]
+
+doc_events = {
+    "Engineering Design Submission": {
+        "on_update": [
+            "formax_operations.notifications.notify_customer_on_send",
+            "formax_operations.notifications.notify_engineering_manager",
+        ],
+    },
+    "Work Order": {
+        "before_submit": "formax_operations.production_gate.check_design_released",
+    },
+}
+
 # Apps
 # ------------------
 
@@ -35,7 +86,7 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/formax_operations/css/formax_operations.css"
-# app_include_js = "/assets/formax_operations/js/formax_operations.js"
+app_include_js = "/assets/formax_operations/js/formax_operations.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/formax_operations/css/formax_operations.css"

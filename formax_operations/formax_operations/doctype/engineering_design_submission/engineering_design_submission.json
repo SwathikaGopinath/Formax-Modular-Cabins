@@ -1,0 +1,320 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-11-30 18:22:46.266143",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "basic_information_tab",
+  "section_break_2uam",
+  "amended_from",
+  "naming_series",
+  "project",
+  "customer",
+  "sales_order",
+  "customer_contact",
+  "submission_details_section",
+  "submission_title",
+  "submission_type",
+  "revision",
+  "submission_date",
+  "prepared_by",
+  "internal_reviewer",
+  "previous_submission",
+  "internal_review_tab",
+  "internal_review_section_section",
+  "internal_review_status",
+  "internal_review_date",
+  "internal_review_comments",
+  "customer_review_tab",
+  "customer_review_section_section",
+  "customer_decision",
+  "customer_comments",
+  "customer_response_date",
+  "approval_evidence",
+  "customer_feedback_files",
+  "manufacturing_release_tab",
+  "manufacturing_relese_section_section",
+  "drawings_column",
+  "manufacturing_release_status",
+  "released_by",
+  "release_date",
+  "release_comments",
+  "drawings"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_2uam",
+   "fieldtype": "Section Break",
+   "label": "Project Details"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Engineering Design Submission",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Project",
+   "options": "Project",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "project.customer",
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Customer",
+   "options": "Customer",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "project.sales_order",
+   "fieldname": "sales_order",
+   "fieldtype": "Link",
+   "label": "Sales Order",
+   "options": "Sales Order",
+   "set_only_once": 1
+  },
+  {
+   "fetch_from": "sales_order.contact_person",
+   "fieldname": "customer_contact",
+   "fieldtype": "Link",
+   "label": "Customer Contact",
+   "options": "Contact",
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "submission_details_section",
+   "fieldtype": "Section Break",
+   "label": "Submission Details"
+  },
+  {
+   "fieldname": "submission_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Submission Title",
+   "reqd": 1
+  },
+  {
+   "fieldname": "submission_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Submission Type",
+   "options": "Initial Design\nRevised Design\nAs-Built",
+   "reqd": 1
+  },
+  {
+   "fieldname": "revision",
+   "fieldtype": "Data",
+   "label": "Revision",
+   "reqd": 1
+  },
+  {
+   "fieldname": "submission_date",
+   "fieldtype": "Date",
+   "label": "Submission Date",
+   "reqd": 1
+  },
+  {
+   "default": "__user",
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Prepared By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "internal_reviewer",
+   "fieldtype": "Link",
+   "label": "Internal Reviewer",
+   "options": "User"
+  },
+  {
+   "fieldname": "basic_information_tab",
+   "fieldtype": "Tab Break",
+   "label": "Basic Information"
+  },
+  {
+   "fieldname": "internal_review_tab",
+   "fieldtype": "Tab Break",
+   "label": "Internal Review"
+  },
+  {
+   "fieldname": "internal_review_section_section",
+   "fieldtype": "Section Break",
+   "label": "Internal Review Section"
+  },
+  {
+   "default": "Pending Review",
+   "fieldname": "internal_review_status",
+   "fieldtype": "Select",
+   "label": "Internal Review Status",
+   "options": "Pending Review\nApproved for Customer\nChanges Required",
+   "reqd": 1
+  },
+  {
+   "fieldname": "internal_review_date",
+   "fieldtype": "Date",
+   "label": "Internal Review Date"
+  },
+  {
+   "fieldname": "internal_review_comments",
+   "fieldtype": "Small Text",
+   "label": "Internal Review Comments"
+  },
+  {
+   "fieldname": "customer_review_tab",
+   "fieldtype": "Tab Break",
+   "label": "Customer Review"
+  },
+  {
+   "fieldname": "customer_review_section_section",
+   "fieldtype": "Section Break",
+   "label": "Customer Review Section"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Pending",
+   "fieldname": "customer_decision",
+   "fieldtype": "Select",
+   "label": "Customer Decision",
+   "options": "Pending\nApproved\nChanges Requested\nRejected",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "customer_comments",
+   "fieldtype": "Small Text",
+   "label": "Customer Comments",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "customer_response_date",
+   "fieldtype": "Date",
+   "label": "Customer Response Date",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "approval_evidence",
+   "fieldtype": "Attach",
+   "label": "Approval Evidence"
+  },
+  {
+   "fieldname": "manufacturing_release_tab",
+   "fieldtype": "Tab Break",
+   "label": "Manufacturing Release"
+  },
+  {
+   "fieldname": "manufacturing_relese_section_section",
+   "fieldtype": "Section Break",
+   "label": "Manufacturing Relese Section"
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Not Released",
+   "fieldname": "manufacturing_release_status",
+   "fieldtype": "Select",
+   "label": "Manufacturing Release Status",
+   "options": "Not Released\nReleased\nOn Hold",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "released_by",
+   "fieldtype": "Link",
+   "label": "Released By",
+   "options": "User"
+  },
+  {
+   "fieldname": "release_date",
+   "fieldtype": "Date",
+   "label": "Release Date"
+  },
+  {
+   "fieldname": "release_comments",
+   "fieldtype": "Small Text",
+   "label": "Release Comments"
+  },
+  {
+   "fieldname": "drawings_column",
+   "fieldtype": "Column Break",
+   "label": "Drawings"
+  },
+  {
+   "fieldname": "drawings",
+   "fieldtype": "Table",
+   "label": "Drawings",
+   "options": "Engineering Design Drawing",
+   "reqd": 1
+  },
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Naming Series",
+   "no_copy": 1,
+   "options": "FMX-DES-.YYYY.-.#####",
+   "reqd": 1
+  },
+  {
+   "fieldname": "previous_submission",
+   "fieldtype": "Link",
+   "label": "Previous Submission",
+   "no_copy": 1,
+   "options": "Engineering Design Submission",
+   "read_only": 1
+  },
+  {
+   "fieldname": "customer_feedback_files",
+   "fieldtype": "Table",
+   "label": "Customer Feedback Files",
+   "options": "Engineering Design Feedback File"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-12 16:59:08.661150",
+ "modified_by": "Administrator",
+ "module": "Formax Operations",
+ "name": "Engineering Design Submission",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

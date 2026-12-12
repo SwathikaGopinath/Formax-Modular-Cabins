@@ -1,0 +1,104 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<p><a href="/eds">&larr; {{ _("All designs") }}</a></p>
+
+<h2>{{ eds.name }}</h2>
+<p class="text-muted">{{ eds.submission_title or "" }}</p>
+
+<table class="table table-sm" style="max-width: 600px;">
+  <tr><th>{{ _("Type") }}</th><td>{{ eds.submission_type or "" }}</td></tr>
+  <tr><th>{{ _("Revision") }}</th><td>{{ eds.revision or "" }}</td></tr>
+  <tr><th>{{ _("Submitted") }}</th><td>{{ frappe.format_date(eds.submission_date) if eds.submission_date else "" }}</td></tr>
+  <tr><th>{{ _("Project") }}</th><td>{{ eds.project or "" }}</td></tr>
+  <tr><th>{{ _("Status") }}</th><td>{{ eds.workflow_state }}</td></tr>
+</table>
+
+<h4>{{ _("Drawings") }}</h4>
+{% if drawings %}
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Category") }}</th>
+        <th>{{ _("Number") }}</th>
+        <th>{{ _("Revision") }}</th>
+        <th>{{ _("Description") }}</th>
+        <th>{{ _("File") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in drawings %}
+      <tr>
+        <td>{{ d.category or "" }}</td>
+        <td>{{ d.number or "" }}</td>
+        <td>{{ d.revision or "" }}</td>
+        <td>{{ d.description or "" }}</td>
+        <td>{% if d.file %}<a href="{{ d.file }}" target="_blank">{{ _("Open") }}</a>{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">{{ _("No drawings attached.") }}</p>
+{% endif %}
+
+{% if can_respond %}
+<div id="eds-response" data-eds-name="{{ eds.name }}">
+  <h4 class="mt-4">{{ _("Your response") }}</h4>
+  <div class="form-group" style="max-width: 600px;">
+    <label for="eds-comments">{{ _("Comments (required if you request changes)") }}</label>
+    <textarea id="eds-comments" class="form-control" rows="4" maxlength="2000"></textarea>
+  </div>
+  <button class="btn btn-primary" id="eds-approve">{{ _("Approve") }}</button>
+  <button class="btn btn-default" id="eds-changes">{{ _("Request Changes") }}</button>
+</div>
+{% elif eds.customer_decision and eds.customer_decision != "Pending" %}
+<h4 class="mt-4">{{ _("Your response") }}</h4>
+<p>
+  <strong>{{ eds.customer_decision }}</strong>
+  {% if eds.customer_response_date %}({{ frappe.format_date(eds.customer_response_date) }}){% endif %}
+</p>
+{% if eds.customer_comments %}
+<p>{{ eds.customer_comments }}</p>
+{% endif %}
+{% endif %}
+{% endblock %}
+
+{% block script %}
+{% if can_respond %}
+<script>
+  (function () {
+    const edsName = document.getElementById("eds-response").dataset.edsName;
+    const approveBtn = document.getElementById("eds-approve");
+    const changesBtn = document.getElementById("eds-changes");
+
+    function setBusy(busy) {
+      approveBtn.disabled = busy;
+      changesBtn.disabled = busy;
+    }
+
+    function respond(decision, question) {
+      const comments = document.getElementById("eds-comments").value;
+      if (!confirm(question)) return;
+      setBusy(true);
+      frappe.call({
+        method: "formax_operations.portal.submit_customer_decision",
+        type: "POST",
+        args: { eds_name: edsName, decision: decision, comments: comments },
+        callback: function () { window.location.reload(); },
+        error: function () { setBusy(false); },
+      });
+    }
+
+    approveBtn.addEventListener("click", function () {
+      respond("approve", "Approve this design? This cannot be undone.");
+    });
+    changesBtn.addEventListener("click", function () {
+      respond("request_changes", "Send this design back for changes? This cannot be undone.");
+    });
+  })();
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<h2>{{ _("My Engineering Designs") }}</h2>
+
+{% if designs %}
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>{{ _("Design") }}</th>
+        <th>{{ _("Title") }}</th>
+        <th>{{ _("Type") }}</th>
+        <th>{{ _("Revision") }}</th>
+        <th>{{ _("Submitted") }}</th>
+        <th>{{ _("Project") }}</th>
+        <th>{{ _("Status") }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for d in designs %}
+      <tr>
+        <td><a href="/eds/{{ d.name }}">{{ d.name }}</a></td>
+        <td>{{ d.submission_title or "" }}</td>
+        <td>{{ d.submission_type or "" }}</td>
+        <td>{{ d.revision or "" }}</td>
+        <td>{{ frappe.format_date(d.submission_date) if d.submission_date else "" }}</td>
+        <td>{{ d.project or "" }}</td>
+        <td>{{ d.workflow_state }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<p class="text-muted">{{ _("No designs are waiting for you.") }}</p>
+{% endif %}
+{% endblock %}

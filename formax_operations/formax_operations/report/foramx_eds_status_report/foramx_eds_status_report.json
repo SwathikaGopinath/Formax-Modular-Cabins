@@ -1,0 +1,37 @@
+{
+ "add_total_row": 0,
+ "add_translate_data": 0,
+ "columns": [],
+ "creation": "2026-12-12 16:04:16.947111",
+ "disable_prepared_report_automation": 0,
+ "disabled": 0,
+ "docstatus": 0,
+ "doctype": "Report",
+ "doctype_to_sync": [],
+ "filters": [],
+ "idx": 0,
+ "is_standard": "Yes",
+ "letter_head": null,
+ "modified": "2026-12-12 16:04:16.947111",
+ "modified_by": "Administrator",
+ "module": "Formax Operations",
+ "name": "Foramx EDS Status Report",
+ "owner": "Administrator",
+ "prepared_report": 0,
+ "ref_doctype": "Engineering Design Submission",
+ "report_name": "Foramx EDS Status Report",
+ "report_type": "Script Report",
+ "roles": [
+  {
+   "role": "System Manager"
+  },
+  {
+   "role": "Engineering User"
+  },
+  {
+   "role": "Engineering Manager"
+  }
+ ],
+ "snapshot_report": 0,
+ "timeout": 0
+}
