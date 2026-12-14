@@ -1,6 +1,6 @@
-### Formax Operations
+### Formax
 
-Modular cabin manufacturing business
+Custom ERPNext operations for Formax Modular Pvt. Ltd.
 
 ### Installation
 
@@ -8,7 +8,7 @@ You can install this app using the [bench](https://github.com/frappe/bench) CLI:
 
 ```bash
 cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch HEAD
+bench get-app $URL_OF_THIS_REPO --branch version-16
 bench install-app formax_operations
 ```
 
